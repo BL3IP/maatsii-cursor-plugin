@@ -5,6 +5,7 @@ Format: Keep a Changelog. Dates are YYYY-MM-DD.
 ## Unreleased
 
 ### Added
+- `FUNDING.yml` links to the support section on maatsii.com.
 - `FUNDING.yml` and a Support section in the README.
 
 ## 1.1.0
