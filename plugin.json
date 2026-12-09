@@ -1,1 +1,30 @@
-{"name":"maatsii-linreg-ta","displayName":"Maatsii LinReg MCP","version":"1.0.0","description":"Cursor plugin wrapper for Maatsii LinReg MCP: 200 live TradingView fan charts, 64-setup playbook, 11-section MTF TA.","publisher":"maatsii","homepage":"https://mcp.maatsii.com/mcp","license":"MIT","icon":"assets/logo.svg","mcpServers":{"maatsii":{"url":"https://mcp.maatsii.com/mcp"}}}
+{
+  "name": "maatsii-linreg-ta",
+  "displayName": "Maatsii LinReg MCP",
+  "version": "1.1.0",
+  "description": "Cursor plugin for the Maatsii MCP server. 200 live annotated charts, 64 setups and an 11 section multi timeframe TA skill. No API key.",
+  "author": {
+    "name": "Maatsii, created by BL3 LLC",
+    "email": "hello@maatsii.com"
+  },
+  "publisher": "maatsii",
+  "homepage": "https://maatsii.com",
+  "repository": "https://github.com/BL3IP/maatsii-cursor-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "mcp",
+    "trading",
+    "technical-analysis",
+    "linear-regression",
+    "charts",
+    "lemonade"
+  ],
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": {
+    "maatsii": {
+      "url": "https://mcp.maatsii.com/mcp"
+    }
+  }
+}

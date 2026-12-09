@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manifests, mcp.json, JSON validity, dashes, shared data
+        run: python scripts/check_repo.py --shared
+      - name: Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude "^https://mcp\.maatsii\.com/mcp$"
+            --exclude "cursor\.com/install-mcp"
+            --exclude "localhost"
+            --exclude "^https://x\.com/"
+            --exclude "amd\.com"
+            --exclude "%7B|\{"
+            "**/*.md"

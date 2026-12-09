@@ -1,27 +1,32 @@
-# Maatsii — LinReg MCP (Cursor plugin wrapper)
+<img src="assets/logo.svg" width="48" alt="Maatsii logo" align="left">
 
-Public wrapper for the **Maatsii** remote MCP server. This repository does **not** contain the MCP server source code. The live server runs at:
+# Maatsii for Cursor
 
-**https://mcp.maatsii.com/mcp**
+Cursor plugin for the Maatsii MCP server. One click, no API key.
 
-Streamable HTTP · no API key · no auth
+[![MCP registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dcom.maatsii%2Flinreg%26version%3Dlatest&query=%24.servers%5B0%5D.server.version&label=registry)](https://registry.modelcontextprotocol.io/v0/servers?search=com.maatsii) [![Server](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmcp.maatsii.com%2Fhealthz&query=%24.version&label=server)](https://mcp.maatsii.com/healthz) [![Check](https://github.com/BL3IP/maatsii-cursor-plugin/actions/workflows/check.yml/badge.svg)](https://github.com/BL3IP/maatsii-cursor-plugin/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Auth: none](https://img.shields.io/badge/auth-none-brightgreen)
 
-## What it does
+[![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000?logo=cursor)](https://cursor.com/install-mcp?name=maatsii&config=eyJ1cmwiOiJodHRwczovL21jcC5tYWF0c2lpLmNvbS9tY3AifQ%3D%3D)
 
-Maatsii is a vision-first technical analysis MCP for markets:
+Canonical connector docs: [github.com/BL3IP/maatsii-mcp](https://github.com/BL3IP/maatsii-mcp). Setup for every other client is there.
 
-- **200 live chart frames** across **25 groups** (index futures, rates, FX, crypto, energy, metals, ETFs, mega-cap, volatility, and more)
-- Live charts (median frame age 1.2 s, measured 2026-12-09) with LinReg fan rails (EQ / R / S), multi-timeframe labels, and every price on the right axis
-- **64 active setups** (45 Fan + 19 Tick) plus an **11-section multi-timeframe TA** framework
-- Your AI reads annotated JPEG charts directly (not OHLC tables)
+This repository does not contain the MCP server source. The server is hosted at:
 
-Website: [maatsii.com](https://maatsii.com)
+```text
+https://mcp.maatsii.com/mcp
+```
 
-## How to configure
+## What you get
 
-### Cursor (recommended)
+- 200 live chart frames in 25 groups, tick to daily: index futures, rates, FX, crypto, energy, metals, ETFs, mega caps, volatility and more.
+- Annotated charts with linear regression fan rails (EQ, R, S), multi timeframe labels and every price on the right axis. Median frame age 1.2 s, measured 2026-12-09.
+- 64 active setups (45 Fan, 19 Tick). Names and playbooks are returned by the connector.
+- A skill that walks the model through the 11 section multi timeframe analysis.
+- 10 read only tools. Your model reads the JPEG itself, not an OHLC table.
 
-Add a remote MCP server pointing at the hosted endpoint (no key):
+## Install in Cursor
+
+Click Add to Cursor above. Or add this to `.cursor/mcp.json`:
 
 ```json
 {
@@ -33,59 +38,36 @@ Add a remote MCP server pointing at the hosted endpoint (no key):
 }
 ```
 
-Or install the **Maatsii** plugin from the Cursor Marketplace (this repo’s `mcp.json` / `plugin.json` wire the same URL).
-
-### Claude Code
-
-```bash
-claude mcp add --transport http maatsii https://mcp.maatsii.com/mcp
-```
-
-### Claude Desktop / other stdio bridges
-
-```json
-{
-  "mcpServers": {
-    "maatsii": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.maatsii.com/mcp"]
-    }
-  }
-}
-```
-
-### ChatGPT / VS Code / other MCP clients
-
-Add remote connector URL: `https://mcp.maatsii.com/mcp` · authentication: **none**.
+No key and no authentication. `mcp.json` and both plugin manifests in this repo point at the same URL.
 
 ## How to use
 
-1. Confirm the connector exposes **10 tools**.
-2. Ask for an analysis, for example: `11-section TA on all NQ charts`.
-3. Or fetch one pane: `Get NQ 15M (c4) and read the fan levels off the right axis`.
+1. Confirm the connector shows 10 tools.
+2. Ask for an analysis, for example: `11 section TA on all NQ charts`.
+3. Or fetch one chart: `Get NQ 15M (c4) and read the fan levels off the right axis`.
 
 ### Tools
 
 | Tool | Purpose |
 | --- | --- |
-| `maatsii_get_group` | Fresh charts for a group (inline JPEGs + URLs) |
-| `maatsii_get_chart` | One chart by id (`c1`–`c200`) or ticker (`NQ_100T`) |
-| `maatsii_chart_map` | 200-chart / 25-group map and aliases |
-| `maatsii_reading_guide` | Right axis, last-price tag, fan labels |
-| `maatsii_fan_guide` | EQ / R / S rails, confluence, slope |
-| `maatsii_analysis_framework` | 11-section MTF TA structure |
-| `maatsii_list_setups` | 64 active setups (45 Fan + 19 Tick) |
-| `maatsii_get_setup` | Full playbook for one setup id |
-| `maatsii_match_setup` | Optional hint matcher from vision features |
-| `maatsii_get_concept` | Short methodology explanations |
+| `maatsii_get_group` | Fresh charts for a group, inline JPEGs plus metadata |
+| `maatsii_get_chart` | One chart by id (`c1` to `c200`) or ticker |
+| `maatsii_chart_map` | The map of all 200 charts, 25 groups and aliases |
+| `maatsii_reading_guide` | How to read the header, right axis, last price tag and fan labels |
+| `maatsii_fan_guide` | How the fans work: centerline, rails, confluence, slope |
+| `maatsii_analysis_framework` | The 11 section multi timeframe analysis structure |
+| `maatsii_list_setups` | The 64 active setups (45 Fan, 19 Tick) |
+| `maatsii_get_setup` | One setup by id, with its playbook |
+| `maatsii_match_setup` | Optional hint matcher from what the model read |
+| `maatsii_get_concept` | Short explanations of Maatsii concepts |
 
-### Frame URLs (optional, no MCP client required)
+### Frame URLs, without an MCP client
 
 ```bash
 curl -o nq.jpg "https://api.maatsii.com/c1.jpg?raw=1&cb=$(date +%s)"
 ```
 
-Always use `?raw=1` and a fresh `cb=` cachebuster.
+Always use `raw=1` and a fresh `cb` value.
 
 ## Local mode with Lemonade
 
@@ -147,24 +129,36 @@ Cursor plugin manifests have no model-provider field. Do not put the Lemonade UR
 
 Companion project: [Maatsii-Charts-API](https://github.com/BL3IP/Maatsii-Charts-API/tree/main/lemonade). That repo is the local vision chart analyst that reads Maatsii chart images with a Lemonade-served vision model.
 
-## What’s in this repo
+## What is in this repo
 
-- `mcp.json` — points Cursor at `https://mcp.maatsii.com/mcp`
-- `plugin.json` / `.cursor-plugin/` — Cursor plugin manifest
-- `skills/` — optional skill instructions for agents
-- `rules/`: local Lemonade guidance, applied only when the request asks for local mode
+- `mcp.json`: points Cursor at `https://mcp.maatsii.com/mcp`
+- `.cursor-plugin/plugin.json` and `plugin.json`: the Cursor plugin manifest, two identical copies
+- `skills/maatsii-linreg-ta/`: the 11 section analysis skill
+- `skills/maatsii-lemonade-local/` and `rules/`: local Lemonade guidance, applied only when the request asks for local mode
 - `examples/lemonade.openai.json`: OpenAI client example for Lemonade, not loaded by the plugin
-- `assets/logo.svg` — logo
-- `LICENSE` — MIT
+- `assets/logo.svg`: logo
+- `scripts/check_repo.py`: the checks CI runs
 
-Server source stays private / hosted. This public repo exists so registries and Copilot can show a clear README and repository URL.
-
-## Official registry
+## Registry
 
 - Name: `com.maatsii/linreg`
-- Version: `1.5.2`
+- Version: see the registry badge at the top
 - Endpoint: `https://mcp.maatsii.com/mcp`
+
+## Related
+
+- [Maatsii MCP](https://github.com/BL3IP/maatsii-mcp): the connector docs, client configs and examples.
+- [Maatsii Charts API](https://github.com/BL3IP/Maatsii-Charts-API): agent docs for the frame API, plus a local AMD Lemonade vision analyst.
+- [maatsii.com](https://maatsii.com) and [@MaatsiiAI](https://x.com/MaatsiiAI).
+
+## Help
+
+Email hello@maatsii.com. Bugs and requests: [issues](https://github.com/BL3IP/maatsii-cursor-plugin/issues).
+
+## Disclaimer
+
+Not financial advice. Charts are rendered with TradingView. Maatsii is not affiliated with TradingView, Anthropic, OpenAI, xAI, Cursor, Microsoft or AMD.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
