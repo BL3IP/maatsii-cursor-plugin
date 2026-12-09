@@ -1,0 +1,5 @@
+{
+  "base_url": "http://localhost:13305/api/v1",
+  "api_key": "lemonade",
+  "model": "Gemma-4-E2B-it-GGUF"
+}
