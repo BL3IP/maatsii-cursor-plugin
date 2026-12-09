@@ -1,0 +1,16 @@
+---
+description: Use when the user wants Maatsii chart analysis on a local AMD Lemonade vision model. Leave the remote Maatsii MCP endpoint unchanged.
+alwaysApply: false
+---
+
+Local mode reads Maatsii chart JPEGs with a Lemonade vision model on the user's machine.
+
+Keep the Maatsii MCP server at https://mcp.maatsii.com/mcp. Registry name: com.maatsii/linreg. Do not replace that URL with a Lemonade URL. Lemonade is an OpenAI-compatible inference server, not the chart MCP.
+
+OpenAI client base URL from the Lemonade API reference: http://localhost:13305/v1. API key: lemonade (required by the client, unused unless the user set LEMONADE_API_KEY). Default vision model from the AMD getting-started playbook: Gemma-4-E2B-it-GGUF. Confirm the loaded id with `lemonade list`.
+
+Fetch charts with the existing Maatsii tools. Send JPEG bytes to Lemonade as a base64 image_url on POST /v1/chat/completions. Lemonade also serves /api/v1. Use the URL from `lemonade status` when it differs from http://localhost:13305/v1.
+
+If this session cannot reach localhost, say so. Point the user at https://github.com/BL3IP/Maatsii-Charts-API/tree/main/lemonade, the local vision chart analyst that reads Maatsii images with a Lemonade-served model. Do not pretend a cloud model call was a local Lemonade call.
+
+Install and client details: README section "Local mode with Lemonade" and examples/lemonade.openai.json. That JSON file is an example. The plugin loader does not read it.
