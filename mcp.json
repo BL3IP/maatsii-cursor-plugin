@@ -1,1 +1,7 @@
-{"mcpServers":{"maatsii":{"url":"https://mcp.maatsii.com/mcp"}}}
+{
+  "mcpServers": {
+    "maatsii": {
+      "url": "https://mcp.maatsii.com/mcp"
+    }
+  }
+}
