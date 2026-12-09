@@ -11,7 +11,7 @@ Streamable HTTP · no API key · no auth
 Maatsii is a vision-first technical analysis MCP for markets:
 
 - **200 live chart frames** across **25 groups** (index futures, rates, FX, crypto, energy, metals, ETFs, mega-cap, volatility, and more)
-- Charts redraw about every **3 seconds** with LinReg fan rails (EQ / R / S), multi-timeframe labels, and a printed price box
+- Live charts (median frame age 1.2 s, measured 2026-12-09) with LinReg fan rails (EQ / R / S), multi-timeframe labels, and every price on the right axis
 - **64 active setups** (45 Fan + 19 Tick) plus an **11-section multi-timeframe TA** framework
 - Your AI reads annotated JPEG charts directly (not OHLC tables)
 
@@ -122,7 +122,7 @@ This block is an OpenAI client config. It is not a Cursor plugin manifest field.
 
 ```json
 {
-  "base_url": "http://localhost:13305/api/v1",
+  "base_url": "http://localhost:13305/v1",
   "api_key": "lemonade",
   "model": "Gemma-4-E2B-it-GGUF"
 }
@@ -132,7 +132,7 @@ The same fields are in `examples/lemonade.openai.json`. The plugin loader does n
 
 `api_key` is required by the OpenAI client. A default Lemonade server does not check it. Lemonade's README marks `lemonade` as required but unused. Use a real key only if you set `LEMONADE_API_KEY` on the server.
 
-The Lemonade README sets the OpenAI client base URL to `http://localhost:13305/api/v1`. The API reference also documents `POST http://localhost:13305/v1/chat/completions`. Use the URL `lemonade status` prints when they differ.
+The Lemonade API reference uses `http://localhost:13305/v1` as the OpenAI client base URL. Lemonade also serves `/api/v1`. Use the URL `lemonade status` prints when it differs.
 
 Send the chart JPEG as a base64 `image_url` data URL on that chat completions call. Spec: [OpenAI-compatible API](https://lemonade-server.ai/docs/api/openai/).
 
@@ -140,12 +140,12 @@ Send the chart JPEG as a base64 `image_url` data URL on that chat completions ca
 
 1. Fetch charts with the Maatsii MCP tools, or with `https://api.maatsii.com/{id}.jpg?raw=1&cb={fresh}`.
 2. Send those JPEG bytes to the Lemonade vision model on the machine where Lemonade is running.
-3. Read the fan rails and the printed price box from the image.
+3. Read the fan rails and the prices on the right axis from the image.
 4. Use the existing setup and framework tools for the playbook.
 
 Cursor plugin manifests have no model-provider field. Do not put the Lemonade URL in `mcp.json`. A cloud agent cannot call `localhost` on your PC. Run the local call on that PC.
 
-Companion project: [Maatsii-Charts-API](https://github.com/BL3IP/Maatsii-Charts-API). That repo is the local vision chart analyst that reads Maatsii chart images with a Lemonade-served vision model.
+Companion project: [Maatsii-Charts-API](https://github.com/BL3IP/Maatsii-Charts-API/tree/main/lemonade). That repo is the local vision chart analyst that reads Maatsii chart images with a Lemonade-served vision model.
 
 ## What’s in this repo
 

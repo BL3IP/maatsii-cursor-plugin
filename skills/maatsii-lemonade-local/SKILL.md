@@ -28,7 +28,7 @@ Lemonade serves the vision model. It is not an MCP replacement.
 
 ```json
 {
-  "base_url": "http://localhost:13305/api/v1",
+  "base_url": "http://localhost:13305/v1",
   "api_key": "lemonade",
   "model": "Gemma-4-E2B-it-GGUF"
 }
@@ -36,12 +36,12 @@ Lemonade serves the vision model. It is not an MCP replacement.
 
 The same object is in `examples/lemonade.openai.json`. The plugin loader does not read it.
 
-`api_key` is `lemonade` unless the user set `LEMONADE_API_KEY`. The API reference also documents `POST http://localhost:13305/v1/chat/completions`. Use the URL `lemonade status` prints when it differs.
+`api_key` is `lemonade` unless the user set `LEMONADE_API_KEY`. Lemonade also serves `/api/v1`. Use the URL `lemonade status` prints when it differs.
 
 ## Analyze
 
 1. Fetch the chart with the Maatsii MCP tools, or with `https://api.maatsii.com/{id}.jpg?raw=1&cb={fresh}`.
 2. Send the JPEG bytes to Lemonade as a base64 `image_url` data URL. Spec: https://lemonade-server.ai/docs/api/openai/
-3. Read EQ, R, and S rails and the printed price box from the image.
+3. Read EQ, R, and S rails and the prices on the right axis from the image.
 4. Match setups with the existing Maatsii playbook tools.
-5. If this session cannot reach localhost, say so. Send the user to https://github.com/BL3IP/Maatsii-Charts-API. That repo is the local vision chart analyst for Maatsii images on a Lemonade model. Do not claim a cloud model call was local.
+5. If this session cannot reach localhost, say so. Send the user to https://github.com/BL3IP/Maatsii-Charts-API/tree/main/lemonade. That repo is the local vision chart analyst for Maatsii images on a Lemonade model. Do not claim a cloud model call was local.
